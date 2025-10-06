@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد!</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffe66d;
+            --dark-color: #1a535c;
+            --light-color: #f7fff7;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #3a6783 0%, #9eeae5 100%);
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+        
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            margin: 20px auto;
+            max-width: 800px;
+            transition: transform 0.3s ease;
+        }
+        
+        .birthday-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e44d0789, #3a3939ff, rgb(173, 192, 48), #460357ff, #260bef89);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .balloon:nth-child(1) {
+            background: #ff6b6b;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #4ecdc4;
+            left: 20%;
+            animation-delay: 1s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #ffe66d;
+            left: 50%;
+            top: 1%;
+            animation-delay: 7s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: #ff9a9e;
+            left: 80%;
+            animation-delay: 3s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: #6b5b95;
+            left: 90%;
+            animation-delay: 5s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+        
+        .content {
+            background: linear-gradient(135deg, #3099c0ff, #460357ff,#e5df69, #260bef89);
+            background-size: 400% 400%;
+            animation: gradientBG 5s ease infinite;
+            padding: 30px;
+            color: #d29191;
+            text-shadow: 2px 2px 7px rgba(0, 0, 0, 0.8);
+        }
+        
+        .birthday-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .friend-photo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-color);
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .friend-photo:hover {
+            transform: scale(1.05);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .countdown-item {
+            background: var(--dark-color);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 70px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        .countdown-item span {
+            display: block;
+        }
+        
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .gift-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .gift-box {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .gift-box:hover {
+            transform: scale(1.1);
+        }
+        
+        .gift-lid {
+            width: 100px;
+            height: 25px;
+            background: var(--secondary-color);
+            position: absolute;
+            top: -25px;
+            left: 0;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .gift-bow {
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            position: absolute;
+            top: -35px;
+            left: 40px;
+            border-radius: 50%;
+        }
+        
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 15px;
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+        
+        .gift-bow::before {
+            top: 10px;
+            left: -50px;
+            transform: rotate(45deg);
+        }
+        
+        .gift-bow::after {
+            top: 10px;
+            left: 10px;
+            transform: rotate(-45deg);
+        }
+        
+        .wishes-section {
+            margin-top: 30px;
+        }
+        
+        .wish-item {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .wish-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-color);
+            opacity: 0;
+            animation: confetti-fall 5s linear forwards;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+       
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 60px;
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .friend-photo {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        h4{
+            margin: 7%;
+        }
+        h3{
+            font-size: small;
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <div class="birthday-card">
+            <div class="header">
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <div class="balloon"></div>
+                <h1>عيد ميلاد سعيد!</h1>
+                <p>لصديقي العزيز <span id="friend-name">كريم</span></p>
+                
+            </div>
+            
+            <div class="content c">
+                <h4 class="text-center text-shadow" >كل عام وانت بخير  يا عرصا😊</h4>
+                <img src="image.jpg" alt="صديقي" class="friend-photo" id="friend-photo">
+                
+                <div class="birthday-message">
+                    <p>كل عام وأنت بألف خير يا صديقي العزيز!</p>
+                    <p>أتمنى لك يومًا مليئًا بالفرح والضحك والذكريات الجميلة.</p>
+                    <p>دعواتي لك بالسعادة والصحة والنجاح في كل خطوة تخطوها.</p>
+                </div>
+                
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days"></span>
+                        <span class="countdown-label">أيام</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">0</span>
+                        <span class="countdown-label">ساعات</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">0</span>
+                        <span class="countdown-label">دقائق</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">0</span>
+                        <span class="countdown-label">ثواني</span>
+                    </div>
+                </div>
+                
+                <div class="gift-section">
+                    <h3>اضغط على الهدية!</h3>
+                    <div class="gift-box" id="gift-box">
+                        <div class="gift-lid"></div>
+                        <div class="gift-bow"></div>
+                    </div>
+                </div>
+                
+                <div class="wishes-section">
+                    <h3 class="text-center mb-4">رسائل التهنئة</h3>
+                    <div class="wish-item">
+                        <p><strong>من صديقك المهندس عدنان:</strong> كل عام وأنت بخير يا غالي! أتمنى لك سنة جديدة مليئة بالإنجازات والسعادة.</p>
+                    </div>
+                     <div class="wish-item">
+                        <p><strong>من  اخيك وسيم </strong> كل عام وأنت بخير شكرا لوجودك  معنا في دنيانا المتواضعا جعل الله جميع حياتك سعادة وسرور</p>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>صنع هذا الموقع بكل الحب لصديقي العزيز ❤️</p>
+        <small style="font-size: xx-small ;">تم تنفيذ هاذ المشروع بواسطة المهندس عدنان </small>
+    </div>
+
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // عداد تنازلي لعيد الميلاد (اضبط التاريخ هنا)
+            const birthday = new Date('2024-12-25').getTime();
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = birthday - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                $('#days').text(days);
+                $('#hours').text(hours);
+                $('#minutes').text(minutes);
+                $('#seconds').text(seconds);
+                
+                if (distance < 0) {
+                    $('#countdown').html('<h3>🎉🎂 اليوم هو عيد ميلادك! 🎂🎉</h3>');
+                }
+            }
+            
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+            
+            // تفاعل فتح الهدية
+            $('#gift-box').click(function() {
+                createConfetti(50);
+                $(this).css({
+                    'transform': 'scale(1.2)',
+                    'background': 'var(--accent-color)'
+                });
+                
+                setTimeout(function() {
+                    alert('🎁  مبروك لقد فزت بمعايدة خاصة من صديقك المهندس عدنان 🎁');
+                }, 1000);
+            });
+            
+            // إنشاء الكونفيتي
+            function createConfetti(count) {
+                for (let i = 0; i < count; i++) {
+                    const confetti = $('<div class="confetti"></div>');
+                    const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#6b5b95', '#ff9a9e'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.css({
+                        'left': Math.random() * 100 + 'vw',
+                        'background': color,
+                        'animation-delay': Math.random() * 5 + 's',
+                        'width': Math.random() * 10 + 5 + 'px',
+                        'height': Math.random() * 10 + 5 + 'px'
+                    });
+                    
+                    $('body').append(confetti);
+                    
+                    setTimeout(function() {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+            
+            // تحريك العناصر عند التمرير
+            $(window).scroll(function() {
+                $('.wish-item').each(function() {
+                    const position = $(this).offset().top;
+                    const scrollPosition = $(window).scrollTop() + $(window).height();
+                    
+                    if (position < scrollPosition - 50) {
+                        $(this).addClass('animate__animated animate__fadeInUp');
+                    }
+                });
+            });
+            
+            // تحميل صورة افتراضية إذا لم تكن موجودة
+            $('#friend-photo').on('error', function() {
+                $(this).attr('src', 'https://via.placeholder.com/200/ff6b6b/ffffff?text=صديقي+العزيز');
+            });
+        });
+    </script>
+</body>
+</html>
